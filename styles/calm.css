@@ -572,6 +572,37 @@ main.konfigurator .kpage {
 .txt-faq .faq {
   max-width: 920px;
 }
+
+/* ---------- v6-text: Durchgängiger grüner Balken-Rhythmus (#47782c) bis zum Ende (Erichs Feedback) ---------- */
+.eb-green-band {
+  background: #47782c !important;
+  color: #ffffff !important;
+  border-top: 1px solid rgba(255, 255, 255, .14) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .14) !important;
+}
+.eb-green-band .eyebrow {
+  color: rgba(255, 255, 255, .88) !important;
+}
+.eb-green-band .eyebrow::before {
+  background: #ffffff !important;
+}
+.eb-green-band h2,
+.eb-green-band h2 em,
+.eb-green-band b {
+  color: #ffffff !important;
+}
+.eb-green-band .lead,
+.eb-green-band .lead.mute,
+.eb-green-band .txt-body,
+.eb-green-band p {
+  color: rgba(255, 255, 255, .9) !important;
+}
+.eb-green-band .txt-benefit-grid > div {
+  border-top-color: rgba(255, 255, 255, .28) !important;
+}
+.eb-end-band {
+  border-bottom: 0 !important;
+}
 @media (max-width: 960px) {
   .txt-pillars {
     grid-template-columns: 1fr;

@@ -349,7 +349,11 @@ P.weg=()=>`${phero('bung6','<span>Ihr Weg zum Haus</span>','Sicher planen.<br><e
   <div class="btns" style="margin-top:26px"><a class="btn solid" href="/ablauf">Ablauf im Detail ansehen ${arr}</a></div></div></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="grid2" style="align-items:end;margin-bottom:36px"><div class="reveal"><span class="eyebrow">Häufige Fragen zum Holzhausbau</span><h2 class="h-l">Klare Antworten<br><em>auf Ihre Fragen.</em></h2></div><p class="lead mute reveal">Haben Sie eine konkrete Frage zu Ihrem Bauplatz oder Projekt? Rufen Sie uns direkt an: <a href="tel:+43774820199" style="text-decoration:underline;text-underline-offset:3px">+43 7748 20 199</a>.</p></div>${faqList()}</div></section>
-${ctaBlock(true)}`;
+${ctaBlock(true)}
+<section class="eb-feature eb-end-band"><div class="wrap eb-feature-in">
+  <div><span class="eyebrow">Persönlich aus Moosdorf · Seit 1992</span><h2 class="h-l">Lieber gleich<br><em>miteinander sprechen?</em></h2><p class="lead">Furkern 15 · 5141 Moosdorf · Österreich &amp; Bayern</p></div>
+  <div class="btns"><a class="btn eb-btn-inv" href="tel:+43774820199">T +43 7748 20 199</a><a class="btn eb-btn-ghost" href="/kontakt" data-want="Erstgespräch">Erstgespräch vereinbaren ${arr}</a></div>
+</div></section>`;
 P.konfigurator=()=>`<section class="section konfig kpage"><div class="wrap">
   <div class="kpage-head"><div><span class="eyebrow">3D-Hauskonfigurator · Online</span><h1 class="h-l kpage-h">Ihr Holzhaus.<br><em>Vorab erleben.</em></h1></div><p class="lead mute">Kombinieren Sie Haustyp, Wohnfläche, Dachform, Fassade, Holzschalung, Fenster, Sonnenschutz, Keller, Stellplatz und Sonnenausrichtung direkt in 3D. Ihre Konfiguration bleibt gespeichert und lässt sich mit einem Klick an Ihre Anfrage anhängen – so steigen wir im Erstgespräch sofort konkret ein.</p></div>
   <div class="grid"><div class="viewer" id="viewer"><img class="v-ph" alt="" aria-hidden="true" src="${im(`rd_${cfg.model}_${cfg.roof}`)||im('rd_efh_sattel')}"><span class="v-load" role="status">3D-Modell wird geladen …</span><div class="hint"><i>↻</i><span class="h-mouse">Ziehen dreht · Scrollen zoomt</span><span class="h-touch">Wischen dreht · zwei Finger zoomen</span></div><span class="badge" id="vBadge"></span><div class="compass" aria-hidden="true"><span><svg viewBox="0 0 44 44"><text x="22" y="11" text-anchor="middle" font-size="9" font-weight="700" fill="#efeae0" font-family="sans-serif">N</text><path d="M22 13l4.5 9h-9z" fill="#e0643c"/><path d="M22 34l4.5-9h-9z" fill="rgba(239,234,224,.5)"/></svg></span></div><div class="seg time"><button data-time="tag" aria-pressed="true">Tag</button><button data-time="abend" aria-pressed="false">Abend</button></div><label class="sunsl"><span>Sonnenstand</span><input type="range" data-sun min="6" max="20.5" step="0.25" value="14.5" aria-label="Sonnenstand nach Uhrzeit"><output data-sunout>14:30 Uhr</output></label><div class="vtools"><button type="button" data-vt="dims" aria-pressed="false" aria-label="Maße einblenden" title="Maße einblenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M3 14v6M21 14v6M7 15.5v3M11 15.5v3M15 15.5v3M5 9l7-5 7 5v2H5z"/></svg></button><button type="button" data-vt="full" aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button type="button" data-vt="shot" aria-label="Bild speichern" title="Bild speichern" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div><div class="seg views" aria-label="Ansicht"><button type="button" data-view="front">Vorne</button><button type="button" data-view="ecke">Ecke</button><button type="button" data-view="seite">Seite</button><button type="button" data-view="hinten">Hinten</button><button type="button" data-view="oben">Von oben</button></div></div><div>${konfigControls(true)}<p class="todo">Richtpreis-Spanne je Haustyp, Größe und Ausbaustufe hier einblenden, sobald Esterbauer die Zahlen freigibt.</p><div></div></div></div>
@@ -425,7 +429,11 @@ P.holzbau40=()=>`${phero('oposter','<span>Holzbau 4.0</span>','Ausblicke in die 
   <div class="reveal"><span class="eyebrow">Modulbauweise · Die kleine Revolution</span><h2 class="h-m">Gemütlich. Innovativ. Vereint.</h2><div class="prose"><p>Vorgefertigte Module werden hergestellt und vor Ort zu kompletten Gebäuden zusammengesetzt. Das verkürzt die Bauzeiten erheblich, minimiert Bauabfälle und reduziert die Umweltbelastung. Durch die Normung in der Fertigung sind die Module auch ökonomisch optimal durchdacht – ob Wohngebäude, Büros oder öffentliche Einrichtungen.</p></div></div>
 </div><div class="wrap" style="margin-top:clamp(48px,7vw,96px)"><div class="reveal" style="margin-bottom:28px"><span class="eyebrow">Blick in die Fertigung · Furkern</span><h2 class="h-m">Hier wird seriell gebaut.</h2></div><div class="reveal">${gallery(['w_halle','w_halle2','w_putz2','w_stapler','w_stapel'])}</div></div></section>
 <section class="section"><div class="wrap grid2"><div class="reveal"><span class="eyebrow">Unser Selbstverständnis</span><h2 class="h-l">Ist selbstverständlich.</h2></div><div class="reveal"><p class="lead mute">Wir verarbeiten aus Überzeugung nachhaltige, nachwachsende und recycelte Dämmmaterialien wie Zellulose, Holzfaser, Stroh oder Blähglas. Damit nicht nur das Wohnklima, sondern das Klima an sich geschützt ist. Esterbauer als Generalunternehmer. Wir als Team. Lassen Sie uns schon heute gemeinsam Zukunft bauen.</p><a class="btn solid" href="/kontakt">Kontaktieren Sie uns ${arr}</a></div></div></section>
-${ctaBlock(true)}`;
+${ctaBlock(true)}
+<section class="eb-feature eb-end-band"><div class="wrap eb-feature-in">
+  <div><span class="eyebrow">Persönlich aus Moosdorf · Seit 1992</span><h2 class="h-l">Lieber gleich<br><em>miteinander sprechen?</em></h2><p class="lead">Furkern 15 · 5141 Moosdorf · Österreich &amp; Bayern</p></div>
+  <div class="btns"><a class="btn eb-btn-inv" href="tel:+43774820199">T +43 7748 20 199</a><a class="btn eb-btn-ghost" href="/kontakt" data-want="Erstgespräch">Erstgespräch vereinbaren ${arr}</a></div>
+</div></section>`;
 
 P.ueberuns=()=>`${phero('media/eb/eb_05.webp','<span>Über uns</span>','Aus dem richtigen Holz <em>geschnitzt.</em>','Seit Jahrzehnten steht Esterbauer für Verlässlichkeit, kompetente Beratung und komplette Bauabwicklung – ein Familienbetrieb aus Moosdorf mit 25 Mitarbeitern.')}
 <section class="section light"><div class="wrap grid2" style="align-items:start">
@@ -3126,7 +3134,11 @@ P.ueberuns=()=>`${phero('media/eb/eb_05.webp','<span>Über uns · Familienbetrie
   </div>
 </div></section>
 <section class="split"><div class="img b-img"><img src="${im('furkern')}" alt="Esterbauer Holzbau Standort Furkern in Moosdorf"></div><div class="txt reveal"><span class="eyebrow">Werk &amp; Büro · Furkern 15</span><h2 class="h-m">Besuchen Sie uns <em>in Moosdorf.</em></h2><div class="prose"><p>Planung, Beratung und Elementfertigung unter einem selbst gebauten Holzdach – erleben Sie Materialien im Original, bevor Ihr Haus verladen wird.</p></div><div class="btns"><a class="btn solid" href="/kontakt">Besuch vereinbaren ${arr}</a><a class="btn" href="/jobs">Offene Stellen</a></div></div></section>
-${ctaBlock(true)}`;
+${ctaBlock(true)}
+<section class="eb-feature eb-end-band"><div class="wrap eb-feature-in">
+  <div><span class="eyebrow">Persönlich aus Moosdorf · Seit 1992</span><h2 class="h-l">Lieber gleich<br><em>miteinander sprechen?</em></h2><p class="lead">Furkern 15 · 5141 Moosdorf · Österreich &amp; Bayern</p></div>
+  <div class="btns"><a class="btn eb-btn-inv" href="tel:+43774820199">T +43 7748 20 199</a><a class="btn eb-btn-ghost" href="/kontakt" data-want="Erstgespräch">Erstgespräch vereinbaren ${arr}</a></div>
+</div></section>`;
 
 const H40=[
  ['h40_3','Serielle Sanierung','Neubau-Niveau <em>für den Bestand.</em>','Serielle Sanierung mit vorgefertigten Holzelementen','Mit seriell vorgefertigten Holzrahmen-Fassaden und Dachelementen bringen wir Bestandsgebäude rasch auf energetisches Neubau-Niveau – sauber, leise und bei minimaler Störung im laufenden Betrieb oder bewohnten Bestand. Auf Wunsch liefern wir die Elemente direkt mit integrierter Photovoltaik.',[['Wirtschaftlicher Vorteil','Vorfertigung im Werk Furkern: planbare Kosten, kurze Montagezeit und rasche energetische Entlastung.'],['Ablauf in fünf Schritten','Bestandsaufnahme · CAD-Werkplanung inkl. Statik &amp; Bauphysik · Förderhinweis · Terminierte Produktion · Kranmontage vor Ort.']]],
@@ -3144,7 +3156,11 @@ P.holzbau40=()=>`${phero('oposter','<span>Holzbau 4.0 · Bestand &amp; Serie</sp
   <p class="say" data-fill>Wir verarbeiten aus Überzeugung nachwachsende und recycelte Dämmstoffe wie Holzfaser, Zellulose, Stroh oder Blähglas. Damit nicht nur das Raumklima stimmt, sondern jedes Gebäude dauerhaft CO₂ bindet.</p>
   <div class="sig say-end"><span><b>Esterbauer Holzbau als Generalunternehmer</b>Lassen Sie uns Ihr Projekt gemeinsam durchrechnen</span><a class="btn solid" href="/kontakt">Projekt anfragen ${arr}</a></div>
 </div></div></section>
-${ctaBlock(true)}`;
+${ctaBlock(true)}
+<section class="eb-feature eb-end-band"><div class="wrap eb-feature-in">
+  <div><span class="eyebrow">Persönlich aus Moosdorf · Seit 1992</span><h2 class="h-l">Lieber gleich<br><em>miteinander sprechen?</em></h2><p class="lead">Furkern 15 · 5141 Moosdorf · Österreich &amp; Bayern</p></div>
+  <div class="btns"><a class="btn eb-btn-inv" href="tel:+43774820199">T +43 7748 20 199</a><a class="btn eb-btn-ghost" href="/kontakt" data-want="Erstgespräch">Erstgespräch vereinbaren ${arr}</a></div>
+</div></section>`;
 
 P.referenz=(slug)=>{const r=REFS.find(x=>x.slug===slug);if(!r)return P.notfound();const i=REFS.indexOf(r);const next=REFS[(i+1)%REFS.length];const rest=r.imgs.slice(1);
  return `${phero(r.video?'oposter':r.imgs[0],`<a href="/referenzen">Referenzen</a><span>/</span><span>${r.typ}</span>`,`${r.fam}<br><em>${r.ort}</em>`,'',r.video?VID.oberndorf:null)}
@@ -3239,10 +3255,10 @@ ${ebBlock('Portfolio · 01','Gebaute <em>Architektur.</em>',EB_BLOCKS.b1,false,f
   <div class="btns"><a class="btn eb-btn-inv" href="/architekten">Bereich Architektur ${arr}</a><a class="btn eb-btn-ghost" href="/kontakt">Projekt besprechen</a></div>
 </div></section>
 ${ebBlock('Portfolio · 02','Räume mit <em>Charakter.</em>',EB_BLOCKS.b2,true,false)}
-<section class="eb-band"><div class="wrap eb-band-in">
+<section class="eb-band eb-green-band"><div class="wrap eb-band-in">
   <div><span class="eyebrow">Material &amp; Gestaltung</span><h2 class="h-m">Holz. Klar <em>in der Form.</em></h2></div>
   <div class="txt-stack"><p class="lead">Holz, Glas und Putz eröffnen vielfältige Möglichkeiten für eine individuelle Architektursprache – erlebbar vorab in 3D und im Musterhaus.</p><p class="txt-body">Ob unbehandelte Holzschalung, verputzte Fassade oder klare Materialkombination: Gemeinsam legen wir schon vor dem Produktionsstart Proportionen, Dachform, Fensterflächen und Sonnenschutz fest. Im 3D-Konfigurator testen Sie Varianten bequem von zu Hause, im Fotorundgang erleben Sie unser 179 m² Musterhaus Raum für Raum.</p>
-  <div class="btns" style="margin-top:8px"><a class="btn" href="/konfigurator">3D-Konfigurator ${arr}</a><a class="btn" href="/rundgang">Musterhaus-Rundgang</a><a class="btn" href="/ablauf">Ablauf &amp; FAQ</a></div></div>
+  <div class="btns" style="margin-top:8px"><a class="btn eb-btn-inv" href="/konfigurator">3D-Konfigurator ${arr}</a><a class="btn eb-btn-ghost" href="/rundgang">Musterhaus-Rundgang</a><a class="btn eb-btn-ghost" href="/ablauf">Ablauf &amp; FAQ</a></div></div>
 </div></section>
 ${ebBlock('Portfolio · 03','Vielfalt im <em>Holzbau.</em>',EB_BLOCKS.b3,false,false,'<a class="btn" href="/referenzen">Alle 27 Einblicke &amp; Referenzen '+arr+'</a>')}
 <section class="section light eb-intro"><div class="wrap grid2" style="align-items:start">
@@ -3256,7 +3272,7 @@ ${ebBlock('Portfolio · 03','Vielfalt im <em>Holzbau.</em>',EB_BLOCKS.b3,false,f
 ${SAY()}
 ${FACTS()}
 ${railSection()}
-<section class="section txt-benefits"><div class="wrap">
+<section class="section txt-benefits eb-green-band"><div class="wrap">
   <div class="home-proj-head">
     <div class="reveal"><span class="eyebrow">Warum Vorfertigung?</span><h2 class="h-l home-proj-h">Schneller am Ziel.<br><em>Ohne Kompromisse.</em></h2></div>
     <p class="lead mute reveal">Weil wir den Großteil der Arbeit in unserer trockenen Halle in Furkern erledigen, verkürzt sich die reine Montagezeit auf der Baustelle auf wenige Tage – bei gleichbleibend hoher Ausführungsqualität.</p>
@@ -3283,7 +3299,11 @@ ${refStrip(REFS.filter(r=>r.video||/Doppel|Mehr|Wohn|Gewerb|Firm/i.test(r.typ)).
   </div>
   ${faqList()}
 </div></section>
-${ctaBlock(true)}`;
+${ctaBlock(true)}
+<section class="eb-feature eb-end-band"><div class="wrap eb-feature-in">
+  <div><span class="eyebrow">Persönlich aus Moosdorf · Seit 1992</span><h2 class="h-l">Lieber gleich<br><em>miteinander sprechen?</em></h2><p class="lead">Furkern 15 · 5141 Moosdorf · Österreich &amp; Bayern</p></div>
+  <div class="btns"><a class="btn eb-btn-inv" href="tel:+43774820199">T +43 7748 20 199</a><a class="btn eb-btn-ghost" href="/kontakt" data-want="Erstgespräch">Erstgespräch vereinbaren ${arr}</a></div>
+</div></section>`;
 document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closest('#openScrollBtn');if(sb){const sec=sb.closest('.s-open');const y=sec?(sec.offsetTop+Math.max(innerHeight,sec.offsetHeight-innerHeight)*.96):innerHeight;if(typeof lenis!=='undefined'&&lenis)lenis.scrollTo(y,{duration:1.8});else scrollTo({top:y,behavior:'smooth'});return}const j=e.target.closest&&e.target.closest('[data-jump]');if(!j)return;const el=document.getElementById(j.dataset.jump);if(!el)return;e.preventDefault();const y=el.classList.contains('s-mask')?(el.getBoundingClientRect().top+scrollY+innerHeight*.15):(el.getBoundingClientRect().top+scrollY-136);(typeof lenis!=='undefined'&&lenis)?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:'smooth'})});
 const segRow=(k,ey,t,alt,x,i,n,href,btn)=>`<div class="hrow st${i%2?' rev':''}"><span class="hrow-img" data-zoom="${k}"><img src="${im(k)}" alt="${alt}" data-par></span><div class="hrow-t"><span class="n">0${i+1} <i>/ 0${n}</i></span><span class="k">${ey}</span><h3 class="t" data-split>${t}</h3><p class="p">${x}</p>${href?`<a class="btn" href="/${href}">${btn} ${arr}</a>`:''}</div></div>`;
 const refStrip=(list,ey,h)=>`<section class="section s-refs"><div class="wrap refs-head"><div><span class="eyebrow">${ey}</span><h2 class="h-l">${h}</h2></div><div class="refs-controls"><span class="refs-hint">Ziehen oder klicken →</span><div class="refs-arrows"><button type="button" class="refs-arr" data-rdir="-1" aria-label="Vorherige Referenzen">←</button><button type="button" class="refs-arr" data-rdir="1" aria-label="Nächste Referenzen">→</button></div><a class="btn" href="/referenzen">Alle Referenzen ${arr}</a></div></div>
