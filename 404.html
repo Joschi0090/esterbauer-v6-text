@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Weiterleitung · Esterbauer Holzbau</title>
+  <meta name="robots" content="noindex,nofollow">
+  <script>
+    (function () {
+      var segs = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+      var base = '/' + (segs[0] || '') + '/';
+      var rest = segs.slice(1).join('/');
+      location.replace(location.origin + base + (rest ? '#/' + rest : ''));
+    })();
+  </script>
+</head>
+<body></body>
+</html>

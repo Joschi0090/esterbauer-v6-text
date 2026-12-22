@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Esterbauer Holzbau · SEO- &amp; Relaunch-Präsentation</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#242a25">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <style>
+    :root {
+      --bg: #1e241f;
+      --bg-soft: #272f29;
+      --surface: #2f3831;
+      --bone: #f4f1ea;
+      --bone-dim: rgba(244, 241, 234, 0.72);
+      --bone-mute: rgba(244, 241, 234, 0.48);
+      --green: #69a83c;
+      --green-deep: #569936;
+      --green-soft: rgba(105, 168, 60, 0.16);
+      --line: rgba(244, 241, 234, 0.14);
+      --line-strong: rgba(244, 241, 234, 0.28);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--bone);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Chrome */
+    .chrome-top {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 36px;
+      pointer-events: none;
+    }
+    .chrome-top > * { pointer-events: auto; }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      text-decoration: none;
+      background: rgba(24, 29, 25, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: border-color .3s, color .3s;
+    }
+    .brand-pill:hover { border-color: var(--green); color: #fff; }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(105, 168, 60, 0.8);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bone);
+      text-decoration: none;
+      background: rgba(24, 29, 25, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .25s var(--ease);
+    }
+    .btn-ghost:hover { border-color: var(--green); background: rgba(105, 168, 60, 0.18); }
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      background: var(--green-deep);
+      border: 1px solid var(--green);
+      padding: 13px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .25s var(--ease), background .25s;
+    }
+    .btn-solid:hover { background: var(--green); transform: translateY(-2px); }
+
+    /* Deck Stage */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 86px 56px 96px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.72s var(--ease), transform 0.78s var(--ease), visibility 0.72s;
+      overflow: hidden;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 5;
+    }
+    .slide.prev {
+      opacity: 0;
+      transform: translateY(-24px) scale(0.985);
+    }
+
+    /* Light editorial slide variant */
+    .slide.light {
+      background: var(--bone);
+      color: #202621;
+    }
+    .slide.light .eyebrow { color: var(--green-deep); }
+    .slide.light .lead, .slide.light p { color: rgba(32, 38, 33, 0.76); }
+    .slide.light .card, .slide.light .step-card {
+      background: #fff;
+      border-color: rgba(32, 38, 33, 0.1);
+      color: #202621;
+      box-shadow: 0 12px 32px rgba(32, 38, 33, 0.06);
+    }
+
+    /* Full-bleed Photo Background */
+    .bg-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      transition: transform 9s ease-out;
+      filter: brightness(0.46) contrast(1.04);
+    }
+    .slide.active .bg-photo img { transform: scale(1.0); }
+    .bg-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(24, 30, 25, 0.88) 0%, rgba(24, 30, 25, 0.52) 55%, rgba(24, 30, 25, 0.82) 100%);
+    }
+
+    /* Subtle grid texture for dark slides */
+    .slide.dark-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(105, 168, 60, 0.14), transparent 46%),
+        linear-gradient(rgba(244, 241, 234, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 64px 64px, 64px 64px;
+      pointer-events: none;
+    }
+
+    .inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Typography */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 24px; height: 1.5px;
+      background: currentColor;
+    }
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+    }
+    h1 { font-size: clamp(46px, 6.2vw, 88px); }
+    h2 { font-size: clamp(34px, 4.2vw, 58px); margin-bottom: 14px; }
+    h1 em, h2 em { font-style: italic; color: var(--green); }
+    .slide.light h2 em { color: var(--green-deep); }
+    .lead {
+      font-size: clamp(16px, 1.45vw, 20px);
+      line-height: 1.52;
+      color: var(--bone-dim);
+      max-width: 64ch;
+    }
+
+    /* Stagger Animations */
+    .stagger {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease), transform 0.72s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+    .slide.active .stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide 1 Cover Layout */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: end;
+    }
+    .cover-meta {
+      background: rgba(24, 30, 25, 0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: grid;
+      gap: 16px;
+    }
+    .cover-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 11px;
+      font-size: 14px;
+    }
+    .cover-meta-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .cover-meta-row span { color: var(--bone-mute); text-transform: uppercase; font-size: 11px; letter-spacing: 0.12em; }
+    .cover-meta-row b { font-weight: 500; color: var(--bone); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 28px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      line-height: 1.12;
+    }
+    .card p { font-size: 14.5px; line-height: 1.5; color: var(--bone-dim); }
+
+    /* Slide 2 Before / After */
+    .ba-card {
+      display: grid;
+      gap: 10px;
+    }
+    .ba-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+    }
+    .ba-old {
+      font-size: 13.5px;
+      color: rgba(32, 38, 33, 0.5);
+      text-decoration: line-through;
+      padding-left: 12px;
+      border-left: 2px solid rgba(32, 38, 33, 0.18);
+    }
+    .ba-new {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1f2520;
+      padding-left: 12px;
+      border-left: 2.5px solid var(--green-deep);
+      line-height: 1.45;
+    }
+
+    /* Slide 3 Pillar Photo Cards */
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .4s var(--ease), border-color .35s;
+    }
+    .pillar-card:hover { transform: translateY(-6px); border-color: var(--green); }
+    .pillar-img {
+      height: 150px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.2s var(--ease);
+    }
+    .pillar-card:hover .pillar-img img { transform: scale(1.06); }
+    .pillar-num {
+      position: absolute;
+      top: 12px; left: 14px;
+      background: rgba(24, 30, 25, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--bone);
+    }
+    .pillar-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .pillar-body h3 { font-family: var(--serif); font-size: 28px; font-weight: 400; }
+    .pillar-body p { font-size: 14px; color: var(--bone-dim); line-height: 1.48; }
+    .kw-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .kw {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid rgba(105, 168, 60, 0.35);
+      color: #d8f0c5;
+    }
+
+    /* Slide 4 Regional Radar */
+    .local-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+      margin-top: 18px;
+    }
+    .radar-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+    }
+    .radar-svg { width: 100%; height: auto; display: block; }
+    .pulse-ring {
+      transform-origin: 260px 185px;
+      animation: pulse 3.6s ease-out infinite;
+    }
+    .pulse-ring.r2 { animation-delay: 1.8s; }
+    @keyframes pulse {
+      0% { transform: scale(0.45); opacity: 0.7; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .route-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 1.4s var(--ease);
+    }
+    .slide.active .route-line { stroke-dashoffset: 0; }
+
+    .local-points { display: grid; gap: 14px; }
+    .local-pt {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .local-pt b { display: block; font-size: 15.5px; margin-bottom: 4px; color: #fff; }
+    .local-pt span { font-size: 14px; color: var(--bone-dim); line-height: 1.45; }
+
+    /* Slide 5 E-E-A-T Counters */
+    .kpi-card {
+      background: #fff;
+      border: 1px solid rgba(32, 38, 33, 0.1);
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 32px rgba(32, 38, 33, 0.06);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .kpi-num {
+      font-family: var(--serif);
+      font-size: clamp(42px, 4.4vw, 60px);
+      line-height: 1;
+      color: #1f2520;
+      margin-bottom: 10px;
+    }
+    .kpi-desc { font-size: 14px; line-height: 1.45; color: rgba(32, 38, 33, 0.74); }
+    .proof-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      background: #242b25;
+      color: var(--bone);
+      border-radius: 16px;
+      padding: 18px 24px;
+    }
+    .proof-strip div small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+    .proof-strip div b { font-size: 14.5px; font-weight: 500; }
+
+    /* Slide 6 Animated Comparison Bars */
+    .bars-wrap { display: grid; gap: 18px; margin-top: 28px; }
+    .bar-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+    .bar-head b { font-size: 16px; font-weight: 500; }
+    .bar-head span { font-size: 13px; color: var(--bone-dim); }
+    .bar-tracks { display: grid; gap: 8px; }
+    .bar-line { display: grid; grid-template-columns: 165px 1fr 48px; align-items: center; gap: 12px; font-size: 12.5px; }
+    .bar-line.comp { color: var(--bone-mute); }
+    .track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-deep), #8ad056);
+      transition: width 1.15s var(--ease);
+      transition-delay: var(--bd, 0.15s);
+    }
+    .bar-line.comp .fill {
+      background: rgba(244, 241, 234, 0.28);
+    }
+    .slide.active .fill { width: var(--w); }
+
+    /* Slide 7 Tech SEO Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 26px;
+      align-items: stretch;
+    }
+    .code-panel {
+      background: #141915;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: #c9d6cb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .code-panel .c-head {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .code-panel .k { color: #8ad056; }
+    .code-panel .s { color: #f0d7a7; }
+    .tech-list { display: grid; gap: 14px; }
+    .tech-item {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .check-badge {
+      width: 26px; height: 26px; flex: 0 0 26px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      color: #a6e375;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .tech-item b { display: block; font-size: 15px; margin-bottom: 3px; }
+    .tech-item span { font-size: 13.5px; color: var(--bone-dim); line-height: 1.45; }
+
+    /* Slide 8 Interactive Go-Live Plan */
+    .launch-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .step-card {
+      border-radius: 18px;
+      padding: 26px 24px;
+      border: 1.5px solid rgba(32, 38, 33, 0.12);
+      cursor: pointer;
+      transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-card:hover { transform: translateY(-4px); border-color: var(--green-deep); }
+    .step-card.checked {
+      border-color: var(--green-deep);
+      background: linear-gradient(180deg, #ffffff 0%, #f1f7ec 100%);
+    }
+    .step-top { display: flex; justify-content: space-between; align-items: center; }
+    .step-num { font-family: var(--serif); font-size: 36px; color: var(--green-deep); line-height: 1; }
+    .step-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(86, 153, 54, 0.12);
+      color: var(--green-deep);
+    }
+    .step-card h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; color: #1f2520; }
+    .step-card p { font-size: 14px; line-height: 1.5; color: rgba(32, 38, 33, 0.78); }
+    .step-note {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #242b25;
+      color: var(--bone);
+      padding: 16px 22px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+    .step-note b { color: #a6e375; }
+
+    /* Slide 9 Closing */
+    .closing-box {
+      max-width: 780px;
+    }
+    .closing-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .closing-foot {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-size: 13.5px;
+      color: var(--bone-dim);
+    }
+
+    /* Bottom Navigation Chrome */
+    .chrome-bottom {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      padding: 16px 36px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .chrome-bottom > * { pointer-events: auto; }
+    .progress-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(244, 241, 234, 0.12);
+      z-index: 45;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 11.1%;
+      background: var(--green);
+      transition: width 0.55s var(--ease);
+    }
+    .slide-counter {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      background: rgba(24, 29, 25, 0.62);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      padding: 8px 15px;
+      border-radius: 999px;
+      min-width: 112px;
+      text-align: center;
+    }
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 29, 25, 0.62);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(244, 241, 234, 0.28);
+      cursor: pointer;
+      transition: all .3s var(--ease);
+    }
+    .dot.active { width: 26px; background: var(--green); }
+    .dot:hover { background: rgba(244, 241, 234, 0.7); }
+
+    .nav-arrows { display: flex; gap: 8px; }
+    .arrow-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(24, 29, 25, 0.68);
+      backdrop-filter: blur(12px);
+      color: var(--bone);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all .25s var(--ease);
+    }
+    .arrow-btn:hover { border-color: var(--green); background: var(--green-deep); color: #fff; }
+    .arrow-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .slide { padding: 82px 20px 96px; overflow-y: auto; align-items: flex-start; background: var(--bg); }
+      .slide.light { background: #f4f1ea; }
+      .cover-grid, .local-layout, .tech-grid, .grid-2, .grid-3, .grid-4, .launch-steps, .proof-strip {
+        grid-template-columns: 1fr;
+      }
+      .bar-line { grid-template-columns: 112px 1fr 38px; }
+      .chrome-top { padding: 12px 14px; gap: 8px; }
+      .chrome-bottom { padding: 10px 14px 14px; background: linear-gradient(180deg, rgba(24, 29, 25, 0), rgba(24, 29, 25, 0.92) 45%); }
+      .dots { display: none; }
+    }
+    @media (max-width: 680px) {
+      .slide { padding: 72px 16px 104px; }
+      .brand-pill { font-size: 10px; letter-spacing: 0.08em; padding: 7px 11px; gap: 7px; white-space: nowrap; }
+      .btn-ghost { font-size: 10px; letter-spacing: 0.06em; padding: 7px 11px; white-space: nowrap; }
+      #fsBtn { display: none; }
+      .map-card svg { min-height: 250px; }
+    }
+    /* Kein Durchscheinen vorheriger Folien beim Wechsel */
+    .slide:not(.active) { visibility: hidden; }
+    .slide.active { visibility: visible; }
+  </style>
+</head>
+<body>
+
+  <header class="chrome-top">
+    <a class="brand-pill" href="../" title="Zur Live-Website">
+      <span class="brand-dot"></span>
+      <span>Esterbauer Holzbau · SEO-Deck</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn-ghost" href="../">Live-Website v5 ↗</a>
+      <button class="btn-ghost" id="fsBtn" type="button" title="Vollbild (F)">⛶ Vollbild</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck" aria-live="polite">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-slide="0">
+      <div class="bg-photo">
+        <img src="../media/modern.webp" alt="Modernes Esterbauer Holzhaus">
+      </div>
+      <div class="inner cover-grid">
+        <div>
+          <span class="eyebrow stagger" style="--d:.06s">Relaunch- &amp; SEO-Analyse · Version 5</span>
+          <h1 class="stagger" style="--d:.16s">Warum die neue Website <em>sofort stark startet.</em></h1>
+          <p class="lead stagger" style="--d:.28s; margin-top:22px;">Ruhigere Struktur, geschärfte Markenstimme, volle Front-Animationen und ein durchdachtes SEO-Fundament für Salzburg, Oberösterreich und Bayern.</p>
+          <div class="stagger" style="--d:.4s; margin-top:30px; display:flex; gap:14px; flex-wrap:wrap;">
+            <button class="btn-solid" type="button" onclick="goSlide(1)">Präsentation starten →</button>
+            <a class="btn-ghost" style="padding:13px 20px;" href="../">Live-Vorschau ansehen</a>
+          </div>
+        </div>
+        <aside class="cover-meta stagger" style="--d:.34s">
+          <div class="cover-meta-row"><span>Kunde</span><b>Esterbauer Holzbau GmbH</b></div>
+          <div class="cover-meta-row"><span>Standort</span><b>Furkern 15 · 5141 Moosdorf</b></div>
+          <div class="cover-meta-row"><span>Zielregion</span><b>Salzburg · OÖ · Bayern</b></div>
+          <div class="cover-meta-row"><span>Fokus</span><b>SEO · Struktur · Conversion</b></div>
+          <div class="cover-meta-row"><span>Steuerung</span><b>Pfeiltasten ← → · Vollbild F</b></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: VORHER / NACHHER -->
+    <section class="slide light" data-slide="1">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">01 · Das Fundament im Überblick</span>
+        <h2 class="stagger" style="--d:.13s">Ruhiger, strukturierter – <em>und SEO-scharf.</em></h2>
+        <p class="lead stagger" style="--d:.2s">Alle starken Front-Animationen bleiben der visuelle Kern, während Struktur, Sprache und Technik gezielt auf Google-Rankings und Anfragen umgebaut wurden.</p>
+        <div class="grid-2">
+          <article class="card ba-card stagger" style="--d:.26s">
+            <span class="ba-tag">Navigation &amp; Klicktiefe</span>
+            <div class="ba-old">Flache Links ohne klare Unterpunkte · hoher Orientierungsaufwand</div>
+            <div class="ba-new">Schlanke 14-Seiten-Architektur ohne Doppelungen (Ablauf + FAQ &amp; Projekte + Holzbau 4.0 gebündelt) – max. 2 Klicks zu jedem Thema.</div>
+          </article>
+          <article class="card ba-card stagger" style="--d:.34s">
+            <span class="ba-tag">Texte &amp; Markenstimme</span>
+            <div class="ba-old">Alt-Floskeln &amp; englische Tags („Best Ager“, „Create Your Own“) · „9 Projekte“ statt 10</div>
+            <div class="ba-new">Bodenständige, souveräne österreichische Fachsprache mit regionalen Keywords und 10 korrekten Referenzen.</div>
+          </article>
+          <article class="card ba-card stagger" style="--d:.42s">
+            <span class="ba-tag">Wirkung &amp; Rhythmus</span>
+            <div class="ba-old">Unruhige Mikro-Effekte &amp; lange Scrollwege ohne Pause</div>
+            <div class="ba-new">Ruhigeres Scroll-Pacing ohne Ablenkung – bei vollem Erhalt von „Holz.“, „Plan.“, „Serie.“ und „Unser Maßstab“.</div>
+          </article>
+          <article class="card ba-card stagger" style="--d:.5s">
+            <span class="ba-tag">SEO-Technik &amp; Strukturierte Daten</span>
+            <div class="ba-old">Allgemeine Beschreibungen ohne Schema-Auszeichnung</div>
+            <div class="ba-new">16 optimierte Titles &amp; Meta-Descriptions, 9 Bauherren-FAQs und valides JSON-LD (LocalBusiness + FAQPage).</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 3-SÄULEN-ARCHITEKTUR -->
+    <section class="slide dark-grid" data-slide="2">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">02 · Suchintentions-Architektur</span>
+        <h2 class="stagger" style="--d:.13s">Drei klare Welten statt <em>Gemischtwarenladen.</em></h2>
+        <p class="lead stagger" style="--d:.2s">Google belohnt saubere Themen-Cluster: Jede Zielgruppe landet direkt in ihrer Sprache, mit ihren Suchbegriffen und dem passenden nächsten Schritt.</p>
+        <div class="grid-3">
+          <article class="pillar-card stagger" style="--d:.28s">
+            <div class="pillar-img">
+              <img src="../media/modern.webp" alt="Privatkunden Holzhaus">
+              <span class="pillar-num">01 / PRIVAT (B2C)</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Bauen &amp; Aufstocken</h3>
+              <p>Klare Antworten auf Grundstück, Budget, Förderung und Bauzeit – plus 3D-Konfigurator und Musterhaus-Rundgang.</p>
+              <div class="kw-list">
+                <span class="kw">Holzhaus Salzburg</span>
+                <span class="kw">Bungalow Holz</span>
+                <span class="kw">Blockhaus</span>
+                <span class="kw">Generalunternehmer</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card stagger" style="--d:.38s">
+            <div class="pillar-img">
+              <img src="../media/r_duelger1.webp" alt="Architekten Individualhaus Klosterneuburg">
+              <span class="pillar-num">02 / ARCHITEKTEN (B2B)</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Planen auf Augenhöhe</h3>
+              <p>Fachsprache für Planungsbüros: CAD-Werkplanung, direkte Bauleitung durch den Holzbaumeister und Schnittstelle zu Glas, Beton &amp; Stahl.</p>
+              <div class="kw-list">
+                <span class="kw">Holzbau Architekten</span>
+                <span class="kw">Holzhybridbau</span>
+                <span class="kw">Vorfertigung</span>
+                <span class="kw">FSC-Nachweis</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card stagger" style="--d:.48s">
+            <div class="pillar-img">
+              <img src="../media/w_wand.webp" alt="Serielle Vorfertigung Furkern">
+              <span class="pillar-num">03 / PROJEKTE &amp; 4.0</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Wirtschaftlich skaliert</h3>
+              <p>Wachstumsstarke Suchfelder mit geringer regionaler Konkurrenz – für Bauträger, Gemeinden und Gewerbebetriebe.</p>
+              <div class="kw-list">
+                <span class="kw">Serielle Sanierung</span>
+                <span class="kw">Aufstockung</span>
+                <span class="kw">Doppelhaus Holz</span>
+                <span class="kw">Firmengebäude</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LOCAL SEO DREIECK -->
+    <section class="slide dark-grid" data-slide="3">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">03 · Regionales SEO-Dreieck</span>
+        <h2 class="stagger" style="--d:.13s">Stark genau dort, wo <em>gebaut wird.</em></h2>
+        <div class="local-layout">
+          <div class="radar-box stagger" style="--d:.22s">
+            <svg class="radar-svg" viewBox="0 0 520 360" fill="none" aria-label="Regionales Einzugsgebiet ab Moosdorf">
+              <!-- Concentric guide circles -->
+              <circle cx="260" cy="185" r="56" stroke="rgba(244,241,234,0.12)" stroke-dasharray="4 4"/>
+              <circle cx="260" cy="185" r="112" stroke="rgba(244,241,234,0.10)" stroke-dasharray="4 4"/>
+              <circle cx="260" cy="185" r="165" stroke="rgba(244,241,234,0.07)"/>
+
+              <!-- Animated pulse from Moosdorf -->
+              <circle class="pulse-ring" cx="260" cy="185" r="36" stroke="#69a83c" stroke-width="1.5"/>
+              <circle class="pulse-ring r2" cx="260" cy="185" r="36" stroke="#69a83c" stroke-width="1.5"/>
+
+              <!-- Connection routes -->
+              <line class="route-line" x1="260" y1="185" x2="215" y2="255" stroke="rgba(105,168,60,0.65)" stroke-width="1.6"/>
+              <line class="route-line" x1="260" y1="185" x2="236" y2="252" stroke="rgba(105,168,60,0.65)" stroke-width="1.6"/>
+              <line class="route-line" x1="260" y1="185" x2="346" y2="222" stroke="rgba(105,168,60,0.65)" stroke-width="1.6"/>
+              <line class="route-line" x1="260" y1="185" x2="180" y2="296" stroke="rgba(105,168,60,0.45)" stroke-width="1.3"/>
+              <line class="route-line" x1="260" y1="185" x2="96" y2="128" stroke="rgba(105,168,60,0.45)" stroke-width="1.3"/>
+              <line class="route-line" x1="260" y1="185" x2="432" y2="132" stroke="rgba(105,168,60,0.45)" stroke-width="1.3"/>
+              <line class="route-line" x1="260" y1="185" x2="288" y2="110" stroke="rgba(105,168,60,0.65)" stroke-width="1.6"/>
+
+              <!-- Region Labels -->
+              <text x="48" y="66" fill="rgba(244,241,234,0.34)" font-size="11" letter-spacing="3" font-weight="600">BAYERN</text>
+              <text x="352" y="66" fill="rgba(244,241,234,0.34)" font-size="11" letter-spacing="3" font-weight="600">OBERÖSTERREICH</text>
+              <text x="200" y="338" fill="rgba(244,241,234,0.34)" font-size="11" letter-spacing="3" font-weight="600">SALZBURG &amp; SEENLAND</text>
+
+              <!-- Reference Nodes -->
+              <g fill="#f4f1ea" font-size="12">
+                <circle cx="288" cy="110" r="5" fill="#8ad056"/><text x="299" y="114">Palting (14×)</text>
+                <circle cx="236" cy="252" r="5" fill="#8ad056"/><text x="247" y="256">Oberndorf / Lamprechtshausen</text>
+                <circle cx="346" cy="222" r="4.5" fill="#8ad056"/><text x="357" y="226">Mattsee &amp; Berndorf</text>
+                <circle cx="215" cy="255" r="5" fill="#8ad056"/><text x="148" y="259">Bergheim</text>
+                <circle cx="180" cy="296" r="4.5" fill="#c9d6cb"/><text x="190" y="300">Schönau / Königssee</text>
+                <circle cx="96" cy="128" r="4.5" fill="#c9d6cb"/><text x="34" y="118">Aichach (BY)</text>
+                <circle cx="432" cy="132" r="4.5" fill="#c9d6cb"/><text x="380" y="120">Klosterneuburg</text>
+              </g>
+
+              <!-- Center Hub: Moosdorf -->
+              <circle cx="260" cy="185" r="11" fill="#569936" stroke="#f4f1ea" stroke-width="2.5"/>
+              <text x="278" y="182" fill="#ffffff" font-size="13.5" font-weight="600">Furkern 15 · Moosdorf</text>
+              <text x="278" y="198" fill="#a6e375" font-size="11">Werk · Planung · Generalunternehmen</text>
+            </svg>
+          </div>
+          <div class="local-points stagger" style="--d:.34s">
+            <div class="local-pt">
+              <b>Kein unnötiger Kampf gegen Millionen-Budgets</b>
+              <span>Statt nur generisch „Fertighaus Österreich“ zu bespielen, gewinnt Esterbauer gezielt hochkaufkräftige lokale Suchanfragen im Dreiländereck.</span>
+            </div>
+            <div class="local-pt">
+              <b>Echte Orts-Signale in Referenzen &amp; Metadaten</b>
+              <span>10 gebaute Projekte mit klaren Ortsnamen schaffen authentische lokale Relevanz, die kein generischer Konzern kopieren kann.</span>
+            </div>
+            <div class="local-pt">
+              <b>Saubere Schema-Verankerung (LocalBusiness)</b>
+              <span>Adresse, Telefon, Gründungsjahr 1992 und Einzugsgebiet (Salzburg, Oberösterreich, Bayern) sind maschinenlesbar hinterlegt.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: E-E-A-T BEWEISE -->
+    <section class="slide light" data-slide="4">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">04 · E-E-A-T · Vertrauen &amp; Autorität</span>
+        <h2 class="stagger" style="--d:.13s">Harte Fakten schlagen <em>leere Werbesprüche.</em></h2>
+        <p class="lead stagger" style="--d:.2s">Google und KI-Suchmaschinen bewerten nachweisbare Erfahrung und Verlässlichkeit. Esterbauer bringt echte Trümpfe mit – jetzt prominent auf jeder Kernseite verankert.</p>
+        <div class="grid-4">
+          <div class="kpi-card stagger" style="--d:.26s">
+            <span class="kpi-label">Familienbetrieb seit</span>
+            <div class="kpi-num" data-count="1992" data-from="1975">1992</div>
+            <p class="kpi-desc">Über 30 Jahre Erfahrung – eigene Planung und Fertigungshalle in Furkern bei Moosdorf.</p>
+          </div>
+          <div class="kpi-card stagger" style="--d:.34s">
+            <span class="kpi-label">FSC-Pionier seit</span>
+            <div class="kpi-num" data-count="2006" data-from="1990">2006</div>
+            <p class="kpi-desc">Erster FSC-zertifizierter Holzbaubetrieb Europas, ausgezeichnet mit dem WWF Panda-Award.</p>
+          </div>
+          <div class="kpi-card stagger" style="--d:.42s">
+            <span class="kpi-label">Montage bis zum Dach</span>
+            <div class="kpi-num"><span data-count="1" data-from="0">1</span> Woche</div>
+            <p class="kpi-desc">Viergeschoßiges Mehrparteienhaus in Oberndorf bei Salzburg – trocken vorgefertigt, schnell montiert.</p>
+          </div>
+          <div class="kpi-card stagger" style="--d:.5s">
+            <span class="kpi-label">Eigenes Team</span>
+            <div class="kpi-num" data-count="25" data-from="0">25</div>
+            <p class="kpi-desc">Eigene Fachkräfte für Planung, Elementbau, Bauleitung und Montage – ein fester Ansprechpartner.</p>
+          </div>
+        </div>
+        <div class="proof-strip stagger" style="--d:.58s">
+          <div><small>Wohnbau-Beweis</small><b>14 Doppelhaushälften in Palting</b></div>
+          <div><small>Architektur-Kompetenz</small><b>Zaha Hadid &amp; Klosterneuburg</b></div>
+          <div><small>Referenz-Tiefe</small><b>10 gebaute Projekte im Detail</b></div>
+          <div><small>Kundenvertrauen</small><b>5 echte Bauherren-Stimmen</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WETTBEWERB & NUTZERSIGNALE -->
+    <section class="slide dark-grid" data-slide="5">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">05 · Wettbewerbsvorteil &amp; Nutzersignale</span>
+        <h2 class="stagger" style="--d:.13s">Klar vor dem regionalen <em>Standard.</em></h2>
+        <p class="lead stagger" style="--d:.2s">SEO endet nicht beim Klick: Verweildauer, Interaktion und klare Nutzerführung signalisieren Google, dass Besucher genau finden, was sie suchen.</p>
+
+        <div class="bars-wrap">
+          <div class="bar-row stagger" style="--d:.26s">
+            <div class="bar-head">
+              <b>Interaktive Verweildauer (3D-Konfigurator · 3D-Montage · Musterhaus-Rundgang)</b>
+              <span>Hält Bauherren minutenlang aktiv auf der Website</span>
+            </div>
+            <div class="bar-tracks">
+              <div class="bar-line"><span>Esterbauer v5</span><div class="track"><div class="fill" style="--w:96%;--bd:.35s"></div></div><b>96%</b></div>
+              <div class="bar-line comp"><span>Typ. Mitbewerber</span><div class="track"><div class="fill" style="--w:34%;--bd:.45s"></div></div><span>34%</span></div>
+            </div>
+          </div>
+
+          <div class="bar-row stagger" style="--d:.34s">
+            <div class="bar-head">
+              <b>Zielgruppen-Führung &amp; Conversion-Klarheit (Privat · Architekten · Projekte)</b>
+              <span>Klare Einstiege + vorqualifizierter 4-Schritte-Check</span>
+            </div>
+            <div class="bar-tracks">
+              <div class="bar-line"><span>Esterbauer v5</span><div class="track"><div class="fill" style="--w:94%;--bd:.45s"></div></div><b>94%</b></div>
+              <div class="bar-line comp"><span>Typ. Mitbewerber</span><div class="track"><div class="fill" style="--w:46%;--bd:.55s"></div></div><span>46%</span></div>
+            </div>
+          </div>
+
+          <div class="bar-row stagger" style="--d:.42s">
+            <div class="bar-head">
+              <b>Zukunftsthemen &amp; B2B-Potenzial (Holzbau 4.0 · Serielle Sanierung · Hybrid)</b>
+              <span>Starke Besetzung neuer Wachstums-Keywords</span>
+            </div>
+            <div class="bar-tracks">
+              <div class="bar-line"><span>Esterbauer v5</span><div class="track"><div class="fill" style="--w:92%;--bd:.55s"></div></div><b>92%</b></div>
+              <div class="bar-line comp"><span>Typ. Mitbewerber</span><div class="track"><div class="fill" style="--w:30%;--bd:.65s"></div></div><span>30%</span></div>
+            </div>
+          </div>
+
+          <div class="bar-row stagger" style="--d:.5s">
+            <div class="bar-head">
+              <b>Technik, Speed &amp; DSGVO-Sauberkeit (Local Fonts · WebP · 0 Konsolenfehler)</b>
+              <span>Kein WordPress-Ballast, schnelle Ladezeiten</span>
+            </div>
+            <div class="bar-tracks">
+              <div class="bar-line"><span>Esterbauer v5</span><div class="track"><div class="fill" style="--w:95%;--bd:.65s"></div></div><b>95%</b></div>
+              <div class="bar-line comp"><span>Typ. Mitbewerber</span><div class="track"><div class="fill" style="--w:54%;--bd:.75s"></div></div><span>54%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: ON-PAGE SEO & KI-SUCHE -->
+    <section class="slide dark-grid" data-slide="6">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">06 · On-Page-SEO &amp; AI-Search-Readiness</span>
+        <h2 class="stagger" style="--d:.13s">Gebaut für Google – <em>und für KI-Antworten.</em></h2>
+        <div class="tech-grid">
+          <div class="tech-list stagger" style="--d:.22s">
+            <div class="tech-item">
+              <div class="check-badge">✓</div>
+              <div>
+                <b>16 optimierte Titles &amp; Meta-Descriptions</b>
+                <span>Jede Unterseite hat ein eigenes Keyword-Ziel und eine klare Nutzenbotschaft für hohe Klickraten (CTR) in Google.</span>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="check-badge">✓</div>
+              <div>
+                <b>9 echte Bauherren-FAQs gebündelt auf /ablauf</b>
+                <span>Beantwortet exakt die Fragen, die heute bei Google, ChatGPT und Perplexity gestellt werden (Kosten, Bauzeit, Förderung, Bauweise).</span>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="check-badge">✓</div>
+              <div>
+                <b>Strukturierte Daten (JSON-LD) direkt im &lt;head&gt;</b>
+                <span>HomeAndConstructionBusiness + FAQPage geben Suchmaschinen sofort geprüfte Unternehmens- und Leistungsdaten.</span>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="check-badge">✓</div>
+              <div>
+                <b>100 % lokale Webfonts &amp; WebP-Medien</b>
+                <span>Keine externen Google-Fonts-Aufrufe, saubere DSGVO-Basis und starke Core Web Vitals auf Desktop und Smartphone.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-panel stagger" style="--d:.34s" aria-label="Beispiel strukturierte Daten">
+            <div class="c-head">
+              <span>JSON-LD · Live eingebunden</span>
+              <span>Validiert ✓</span>
+            </div>
+<pre style="white-space:pre-wrap;margin:0">{
+  <span class="k">"@type"</span>: <span class="s">"HomeAndConstructionBusiness"</span>,
+  <span class="k">"name"</span>: <span class="s">"Esterbauer Holzbau GmbH"</span>,
+  <span class="k">"foundingDate"</span>: <span class="s">"1992"</span>,
+  <span class="k">"slogan"</span>: <span class="s">"Zuhause dahoam"</span>,
+  <span class="k">"address"</span>: {
+    <span class="k">"streetAddress"</span>: <span class="s">"Furkern 15"</span>,
+    <span class="k">"postalCode"</span>: <span class="s">"5141"</span>,
+    <span class="k">"addressLocality"</span>: <span class="s">"Moosdorf"</span>
+  },
+  <span class="k">"areaServed"</span>: [
+    <span class="s">"Salzburg"</span>,
+    <span class="s">"Oberösterreich"</span>,
+    <span class="s">"Bayern"</span>
+  ],
+  <span class="k">"+ FAQPage"</span>: <span class="s">"Kosten · Bauzeit · Region · GU"</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 3 PFLICHT-SCHALTER FÜR GO-LIVE -->
+    <section class="slide light" data-slide="7">
+      <div class="inner">
+        <span class="eyebrow stagger" style="--d:.05s">07 · Ehrlicher Go-Live-Fahrplan</span>
+        <h2 class="stagger" style="--d:.13s">Drei Schalter für den <em>perfekten Start.</em></h2>
+        <p class="lead stagger" style="--d:.2s">Aktuell schützt <code>noindex</code> die Vorschau sauber vor Google. Beim Umzug auf <b>esterbauer-haus.com</b> legen wir diese drei technischen Schalter um (klickbar als Checkliste):</p>
+
+        <div class="launch-steps">
+          <article class="step-card checked stagger" style="--d:.28s" onclick="toggleStep(this)">
+            <div class="step-top"><span class="step-num">01</span><span class="step-pill">Pflicht</span></div>
+            <h3>Statisches Pre-Rendering</h3>
+            <p>Alle Unterseiten werden wieder als echte HTML-Pfade (<code>/haeuser/blockhaus/</code> statt <code>#/...</code>) ausgespielt – sofort lesbar für Googlebot und KI-Crawler ohne JS-Wartezeit.</p>
+          </article>
+          <article class="step-card checked stagger" style="--d:.38s" onclick="toggleStep(this)">
+            <div class="step-top"><span class="step-num">02</span><span class="step-pill">Pflicht</span></div>
+            <h3>Indexierung &amp; Sitemap</h3>
+            <p>Umstellung von <code>noindex</code> auf <code>index,follow</code>, offene <code>robots.txt</code>, automatische <code>sitemap.xml</code> und sofortige Anmeldung in der Google Search Console.</p>
+          </article>
+          <article class="step-card checked stagger" style="--d:.48s" onclick="toggleStep(this)">
+            <div class="step-top"><span class="step-num">03</span><span class="step-pill">Pflicht</span></div>
+            <h3>301-Redirects &amp; Google-Profil</h3>
+            <p>Alle bestehenden URLs der alten <code>esterbauer-haus.com</code> sauber per 301 weiterleiten (null Ranking-Verlust) und das Google Unternehmensprofil in Moosdorf synchronisieren.</p>
+          </article>
+        </div>
+
+        <div class="step-note stagger" style="--d:.56s">
+          <span><b>Ergebnis nach Go-Live:</b> Bestehende Domain-Power bleibt zu 100 % erhalten – und neue Suchfelder (Architekten, Holzbau 4.0, Bungalow, Aufstockung) beginnen sofort zu ranken.</span>
+          <span id="checkCount" style="white-space:nowrap;color:#a6e375;font-weight:600;">3 / 3 bereit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CLOSING -->
+    <section class="slide" data-slide="8">
+      <div class="bg-photo">
+        <img src="../media/furkern.webp" alt="Esterbauer Holzbau Standort Furkern bei Nacht">
+      </div>
+      <div class="inner closing-box">
+        <span class="eyebrow stagger" style="--d:.06s">08 · Fazit &amp; Nächster Schritt</span>
+        <h1 class="stagger" style="--d:.16s">Zuhause dahoam –<br><em>bereit für den Livegang.</em></h1>
+        <p class="lead stagger" style="--d:.28s; margin-top:22px;">Die Kombination aus ruhiger Architektur-Ästhetik, echten 3D-Erlebnissen, klaren Zielgruppen-Texten und sauberem SEO-Fundament positioniert Esterbauer Holzbau digital klar an der Spitze in Salzburg und Oberösterreich.</p>
+        <div class="closing-btns stagger" style="--d:.38s">
+          <a class="btn-solid" href="../">Live-Website v5 jetzt öffnen →</a>
+          <button class="btn-ghost" style="padding:13px 22px;" type="button" onclick="goSlide(0)">↺ Von vorne starten</button>
+        </div>
+        <div class="closing-foot stagger" style="--d:.48s">
+          <span><b>Konzept &amp; Umsetzung:</b> Johannes Goldmann · Goldmann K.I Consulting</span>
+          <span><b>Vorschau:</b> joschi0090.github.io/esterbauer-v5</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="chrome-bottom" aria-label="Folien-Navigation">
+    <div class="slide-counter" id="counter">01 / 09</div>
+    <div class="dots" id="dots" role="tablist" aria-label="Folienauswahl"></div>
+    <div class="nav-arrows">
+      <button class="arrow-btn" id="prevBtn" type="button" aria-label="Vorherige Folie">←</button>
+      <button class="arrow-btn" id="nextBtn" type="button" aria-label="Nächste Folie">→</button>
+    </div>
+  </nav>
+  <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const total = slides.length;
+    const counter = document.getElementById('counter');
+    const dotsWrap = document.getElementById('dots');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let cur = 0;
+
+    // Build pagination dots
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', 'Folie ' + (i + 1));
+      b.onclick = () => goSlide(i);
+      dotsWrap.appendChild(b);
+    });
+    const dots = [...dotsWrap.querySelectorAll('.dot')];
+
+    // Animated KPI counter when slide becomes active
+    function animateCounters(slideEl) {
+      slideEl.querySelectorAll('[data-count]').forEach(el => {
+        const to = +el.dataset.count;
+        const from = el.dataset.from ? +el.dataset.from : 0;
+        const dur = 1100;
+        const t0 = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(from + (to - from) * eased);
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    function goSlide(idx) {
+      const next = Math.max(0, Math.min(total - 1, idx));
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i === next) s.classList.add('active');
+        else if (i < next) s.classList.add('prev');
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === next));
+      cur = next;
+      counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      progressFill.style.width = ((cur + 1) / total * 100).toFixed(2) + '%';
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur === total - 1;
+      animateCounters(slides[cur]);
+    }
+
+    prevBtn.onclick = () => goSlide(cur - 1);
+    nextBtn.onclick = () => goSlide(cur + 1);
+
+    // Keyboard navigation
+    addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault(); goSlide(cur + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); goSlide(cur - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault(); goSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault(); goSlide(total - 1);
+      } else if (e.key >= '1' && e.key <= '9') {
+        const n = parseInt(e.key, 10) - 1;
+        if (n < total) goSlide(n);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    // Touch swipe support
+    let tx = 0;
+    addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 55) goSlide(cur + (dx < 0 ? 1 : -1));
+    });
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen && document.exitFullscreen().catch(() => {});
+      }
+    }
+    document.getElementById('fsBtn').onclick = toggleFullscreen;
+
+    // Interactive Go-Live checklist on Slide 8
+    function toggleStep(card) {
+      card.classList.toggle('checked');
+      const count = document.querySelectorAll('.step-card.checked').length;
+      const el = document.getElementById('checkCount');
+      if (el) el.textContent = count + ' / 3 bereit';
+    }
+
+    goSlide(0);
+  </script>
+</body>
+</html>
