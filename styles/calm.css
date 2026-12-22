@@ -574,6 +574,8 @@ main.konfigurator .kpage {
 }
 
 /* ---------- v6-text: Durchgängiger grüner Balken-Rhythmus (#47782c) bis zum Ende (Erichs Feedback) ---------- */
+.eb-band.eb-green-band,
+.section.txt-benefits.eb-green-band,
 .eb-green-band {
   background: #47782c !important;
   color: #ffffff !important;
